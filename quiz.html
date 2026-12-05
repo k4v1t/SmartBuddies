@@ -34,12 +34,10 @@
     const questions = shuffle((QUESTIONS[`year${year}`] || {})[subjectKey] || []);
 
     let index = 0;
-    let firstTry = true;
     let scoreThisRound = 0;
 
     function showQuestion() {
       const q = questions[index];
-      firstTry = true;
       SB.markSay(mark, "You can do it! Press the hint button if you get stuck.");
 
       quiz.innerHTML = `
@@ -70,23 +68,26 @@
       });
     }
 
+    // One try per question: right = +10, wrong = -5 and Mark shows the right answer.
     function checkAnswer(btn, choice, q) {
+      const buttons = quiz.querySelectorAll(".answer-btn");
+      buttons.forEach((b) => {
+        b.disabled = true;
+        if (b.textContent === q.answer) b.classList.add("right");
+      });
+
       if (choice === q.answer) {
-        btn.classList.add("right", "pop");
-        quiz.querySelectorAll(".answer-btn").forEach((b) => (b.disabled = true));
+        btn.classList.add("pop");
         scoreThisRound += SB.addPoints(subjectKey, year, SB.POINTS_PER_QUESTION);
-        SB.markSay(mark, firstTry
-          ? `Brilliant! +${SB.POINTS_PER_QUESTION} points! ⭐`
-          : `You got it! +${SB.POINTS_PER_QUESTION} points! Well done for not giving up! ⭐`);
-        document.getElementById("hint-btn").hidden = true;
-        document.getElementById("next-btn").hidden = false;
+        SB.markSay(mark, `Brilliant! +${SB.POINTS_PER_QUESTION} points! ⭐`);
       } else {
         btn.classList.add("wrong");
-        btn.disabled = true;
-        firstTry = false;
         scoreThisRound += SB.addPoints(subjectKey, year, -SB.POINTS_LOST);
-        SB.markSay(mark, `Oops, not quite! -${SB.POINTS_LOST} points. Try another one. Want a hint?`);
+        SB.markSay(mark, `Oops, not quite! -${SB.POINTS_LOST} points. The right answer is ${q.answer}. You'll get the next one!`);
       }
+
+      document.getElementById("hint-btn").hidden = true;
+      document.getElementById("next-btn").hidden = false;
     }
 
     function showFinished() {
