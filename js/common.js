@@ -73,22 +73,36 @@ const SB = (() => {
   // ---------- MARK ROBOT ----------
   const MARK_SVG = `
   <svg class="mark-svg" viewBox="0 0 120 140" role="img" aria-label="Mark Robot">
-    <line x1="60" y1="24" x2="60" y2="10" stroke="#3a5bd9" stroke-width="4" stroke-linecap="round"/>
-    <circle class="mark-bulb" cx="60" cy="9" r="7" fill="#ffd23f"/>
-    <rect x="13" y="42" width="10" height="20" rx="5" fill="#3a5bd9"/>
-    <rect x="97" y="42" width="10" height="20" rx="5" fill="#3a5bd9"/>
-    <rect x="22" y="24" width="76" height="58" rx="18" fill="#8fd3ff" stroke="#3a5bd9" stroke-width="4"/>
-    <rect x="32" y="35" width="56" height="35" rx="12" fill="#1f2a5c"/>
-    <g class="mark-eyes">
-      <circle cx="47" cy="50" r="6" fill="#7dffb3"/>
-      <circle cx="73" cy="50" r="6" fill="#7dffb3"/>
+    <defs>
+      <filter id="mark-glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="2.2" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <!-- antenna -->
+    <line x1="60" y1="20" x2="60" y2="8" stroke="#2b2d3f" stroke-width="4" stroke-linecap="round"/>
+    <circle class="mark-bulb" cx="60" cy="7" r="6" fill="#6fb6ff"/>
+    <!-- arms -->
+    <rect class="mark-arm-l" x="15" y="90" width="13" height="28" rx="6.5" fill="#ffc928" stroke="#d99a00" stroke-width="3"/>
+    <rect class="mark-arm-r" x="92" y="90" width="13" height="28" rx="6.5" fill="#ffc928" stroke="#d99a00" stroke-width="3"/>
+    <!-- feet -->
+    <rect x="35" y="122" width="20" height="13" rx="6" fill="#2b2d3f"/>
+    <rect x="65" y="122" width="20" height="13" rx="6" fill="#2b2d3f"/>
+    <!-- body -->
+    <rect x="50" y="80" width="20" height="8" fill="#2b2d3f"/>
+    <rect x="29" y="86" width="62" height="40" rx="16" fill="#ffc928" stroke="#d99a00" stroke-width="3.5"/>
+    <rect x="45" y="96" width="30" height="15" rx="6" fill="#1b1d2e"/>
+    <circle class="mark-heart" cx="60" cy="103.5" r="4" fill="#6fb6ff" filter="url(#mark-glow)"/>
+    <!-- head -->
+    <rect x="12" y="18" width="96" height="64" rx="30" fill="#ffc928" stroke="#d99a00" stroke-width="3.5"/>
+    <ellipse cx="36" cy="26" rx="12" ry="4" fill="#fff" opacity="0.45"/>
+    <!-- screen face -->
+    <rect x="23" y="30" width="74" height="42" rx="19" fill="#1b1d2e"/>
+    <g class="mark-eyes" filter="url(#mark-glow)">
+      <rect x="38" y="38" width="13" height="21" rx="6.5" fill="#6fb6ff"/>
+      <rect x="69" y="38" width="13" height="21" rx="6.5" fill="#6fb6ff"/>
     </g>
-    <path d="M48 61 Q60 69 72 61" stroke="#7dffb3" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-    <rect x="55" y="82" width="10" height="8" fill="#3a5bd9"/>
-    <rect class="mark-arm-l" x="14" y="94" width="14" height="30" rx="7" fill="#8fd3ff" stroke="#3a5bd9" stroke-width="3"/>
-    <rect class="mark-arm-r" x="92" y="94" width="14" height="30" rx="7" fill="#8fd3ff" stroke="#3a5bd9" stroke-width="3"/>
-    <rect x="28" y="88" width="64" height="46" rx="14" fill="#ff8fab" stroke="#e0567f" stroke-width="4"/>
-    <circle class="mark-heart" cx="60" cy="108" r="8" fill="#ffd23f" stroke="#e8a800" stroke-width="3"/>
+    <path d="M52 64 Q60 68.5 68 64" stroke="#6fb6ff" stroke-width="3" fill="none" stroke-linecap="round"/>
   </svg>`;
 
   // Makes Mark appear inside an element, with a speech bubble.

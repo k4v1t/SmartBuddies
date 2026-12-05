@@ -27,9 +27,9 @@ body {
   font-family: "Fredoka", "Comic Sans MS", system-ui, sans-serif;
   color: var(--ink);
   background:
-    radial-gradient(circle at 10% 15%, #fff6c7 0 120px, transparent 121px),
-    radial-gradient(circle at 92% 85%, #ffe0ea 0 160px, transparent 161px),
+    url("../images/background-pattern.svg") repeat,
     linear-gradient(160deg, #e6f6ff 0%, #fdf8e8 55%, #fff0f5 100%);
+  background-size: 360px 360px, auto;
   background-attachment: fixed;
 }
 
@@ -168,6 +168,7 @@ p.lead { font-size: 1.25rem; margin: 0 0 24px; }
   margin: 8px auto 18px;
 }
 .mark-svg { flex-shrink: 0; overflow: visible; }
+.mark .bubble { margin-left: 14px; }
 .mark-small .mark-svg  { width: 70px; }
 .mark-medium .mark-svg { width: 110px; }
 .mark-large .mark-svg  { width: 170px; }
@@ -183,22 +184,32 @@ p.lead { font-size: 1.25rem; margin: 0 0 24px; }
   text-align: left;
 }
 .bubble:empty { display: none; }
-.bubble::before {
+.bubble::before,
+.bubble::after {
   content: "";
   position: absolute;
-  left: -14px;
   top: 50%;
   transform: translateY(-50%);
-  border: 10px solid transparent;
+  border-style: solid;
+  border-color: transparent;
+}
+.bubble::before {            /* blue outline of the arrow, outside the bubble */
+  left: -30px;
+  border-width: 13px;
   border-right-color: var(--sky);
 }
+.bubble::after {             /* white inside of the arrow */
+  left: -18px;
+  border-width: 9px;
+  border-right-color: white;
+}
 
-.mark-eyes { animation: blink 4s infinite; transform-origin: 60px 50px; }
+.mark-eyes { animation: blink 4s infinite; transform-origin: 60px 48px; }
 .mark-bulb { animation: glow 1.6s ease-in-out infinite alternate; }
 .mark.talking .mark-svg { animation: wiggle 0.5s ease; }
 
 @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
-@keyframes glow  { from { fill: #ffd23f; } to { fill: #ff8fab; } }
+@keyframes glow  { from { fill: #6fb6ff; } to { fill: #ffffff; } }
 @keyframes wiggle {
   0%, 100% { transform: rotate(0); }
   25% { transform: rotate(-6deg); }
@@ -269,5 +280,6 @@ p.lead { font-size: 1.25rem; margin: 0 0 24px; }
   .top-bar { grid-template-columns: auto 1fr; }
   .top-bar .logo { display: none; }
   .mark { flex-direction: column; }
-  .bubble::before { display: none; }
+  .bubble::before, .bubble::after { display: none; }
+  .mark .bubble { margin-left: 0; }
 }
