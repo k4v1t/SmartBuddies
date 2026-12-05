@@ -50,7 +50,7 @@
                  : `Keep going! Just ${left} more points to today's goal.`,
       "medium");
     requestAnimationFrame(() => {
-      document.getElementById("progress-fill").style.width = `${Math.min(todayPts / goal, 1) * 100}%`;
+      document.getElementById("progress-fill").style.width = `${Math.max(0, Math.min(todayPts / goal, 1)) * 100}%`;
     });
     document.getElementById("goal-text").textContent = `${todayPts} out of ${goal} points`;
 

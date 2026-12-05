@@ -50,20 +50,14 @@ const SB = (() => {
 
   // ---------- POINTS ----------
   // Every time points change we write down: day, subject, year, points.
-  // Points can go down, but never below 0 for a subject on one day.
-  // Returns how many points were really added (or taken away).
+  // Right answers add points, wrong answers take points away (can go below 0).
   function addPoints(subject, year, points) {
     const d = load();
     d.log = d.log || [];
-    const day = today();
-    const soFar = sum(d.log.filter((e) => e.day === day && e.subject === subject));
-    const change = Math.max(points, -soFar);
-    if (change !== 0) {
-      d.log.push({ day, subject, year, points: change });
-      save(d);
-    }
+    d.log.push({ day: today(), subject, year, points });
+    save(d);
     updatePointsCorner();
-    return change;
+    return points;
   }
   function log() { return load().log || []; }
   function sum(entries) { return entries.reduce((t, e) => t + e.points, 0); }

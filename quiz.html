@@ -84,10 +84,8 @@
         btn.classList.add("wrong");
         btn.disabled = true;
         firstTry = false;
-        const lost = -SB.addPoints(subjectKey, year, -SB.POINTS_LOST);
-        SB.markSay(mark, lost > 0
-          ? `Oops, not quite! -${lost} points. Try another one. Want a hint?`
-          : "Not quite! Try another one. Want a hint?");
+        scoreThisRound += SB.addPoints(subjectKey, year, -SB.POINTS_LOST);
+        SB.markSay(mark, `Oops, not quite! -${SB.POINTS_LOST} points. Try another one. Want a hint?`);
       }
     }
 

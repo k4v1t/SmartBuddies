@@ -8,7 +8,7 @@ A learning website where you answer Maths and Science questions, earn points, an
 2. **Key stage** (`keystage.html`): pick KS1 or KS2.
 3. **Year** (`year.html`): Years 1–2 for KS1, Years 3–6 for KS2.
 4. **Subject** (`subject.html`): Maths or Science.
-5. **Quiz** (`quiz.html`): multiple choice. +10 points for a right answer, -5 for a wrong one (a subject's points for the day never go below 0). Questions and answers are shuffled each time. Mark gives hints.
+5. **Quiz** (`quiz.html`): multiple choice. +10 points for a right answer, -5 for a wrong one (points can go below 0). Questions and answers are shuffled each time. Mark gives hints.
 6. **Points** (`points.html`): today's goal (100 points), points by subject, by year, and all time.
 
 The points box in the top corner shows today's points on every page.
