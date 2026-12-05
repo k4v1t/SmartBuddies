@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pick your key stage - SmartBuddies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js"></script>
+  <script>SB.requireUnlock();</script>
+</head>
+<body>
+  <main>
+    <div id="mark"></div>
+    <h1>Which key stage are you in?</h1>
+
+    <div class="choices" style="max-width:600px;margin:0 auto">
+      <button class="choice-card" style="--c:var(--green)" data-ks="KS1">
+        <span class="emoji">🌱</span>
+        <span class="big">KS1</span>
+        <span class="small">Years 1 and 2</span>
+      </button>
+      <button class="choice-card" style="--c:var(--purple)" data-ks="KS2">
+        <span class="emoji">🚀</span>
+        <span class="big">KS2</span>
+        <span class="small">Years 3 to 6</span>
+      </button>
+    </div>
+  </main>
+
+  <script>
+    SB.renderHeader();
+    SB.mountMark(document.getElementById("mark"), "Let's get started! Pick your key stage.", "small");
+
+    document.querySelectorAll("[data-ks]").forEach((card) => {
+      card.addEventListener("click", () => {
+        SB.set("keyStage", card.dataset.ks);
+        window.location.href = "year.html";
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pick a subject - SmartBuddies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js"></script>
+  <script>SB.requireUnlock();</script>
+</head>
+<body>
+  <main>
+    <div id="mark"></div>
+    <h1>What do you want to learn?</h1>
+    <div id="subjects" class="choices" style="max-width:600px;margin:0 auto"></div>
+  </main>
+
+  <script>
+    SB.renderHeader({ back: "year.html" });
+
+    const year = SB.get("year");
+    if (!year) window.location.replace("keystage.html");
+
+    SB.mountMark(document.getElementById("mark"), `Year ${year}, great! Maths or Science today?`, "small");
+
+    const colours = { maths: "var(--orange)", science: "var(--green)" };
+    const box = document.getElementById("subjects");
+    Object.entries(SB.SUBJECTS).forEach(([key, subject]) => {
+      const card = document.createElement("button");
+      card.className = "choice-card";
+      card.style.setProperty("--c", colours[key] || "var(--blue)");
+      card.innerHTML = `<span class="emoji">${subject.emoji}</span><span class="big">${subject.name}</span>`;
+      card.addEventListener("click", () => {
+        SB.set("subject", key);
+        window.location.href = "quiz.html";
+      });
+      box.appendChild(card);
+    });
+  </script>
+</body>
+</html>

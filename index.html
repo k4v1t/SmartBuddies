@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartBuddies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <h1>Welcome to <span style="color:var(--blue)">Smart</span><span style="color:#e0567f">Buddies</span>!</h1>
+    <p class="lead">Learn, answer questions and earn points!</p>
+
+    <div id="mark"></div>
+
+    <form id="password-form" class="card" style="max-width:460px;margin:0 auto">
+      <h2>🔒 Secret password</h2>
+      <p><input id="password" class="text-input" type="password" autocomplete="off" placeholder="Type it here" aria-label="Password"></p>
+      <button class="btn go" type="submit">Let me in!</button>
+    </form>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script>
+    const mark = document.getElementById("mark");
+    SB.mountMark(mark, "Hi! I'm Mark Robot. What's the secret password?", "large");
+
+    document.getElementById("password-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const box = document.getElementById("password");
+      if (SB.unlock(box.value)) {
+        SB.markSay(mark, "Yes! That's it! In you come... 🚀");
+        setTimeout(() => (window.location.href = "keystage.html"), 900);
+      } else {
+        SB.markSay(mark, "Hmm, that's not it. Have another go!");
+        box.value = "";
+        box.focus();
+      }
+    });
+  </script>
+</body>
+</html>

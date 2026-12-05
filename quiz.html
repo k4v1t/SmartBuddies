@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz - SmartBuddies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js"></script>
+  <script>SB.requireUnlock();</script>
+</head>
+<body>
+  <main>
+    <div id="mark"></div>
+    <div id="quiz" class="card"></div>
+  </main>
+
+  <script src="js/questions.js"></script>
+  <script>
+    SB.renderHeader({ back: "subject.html" });
+
+    const year = SB.get("year");
+    const subjectKey = SB.get("subject");
+    const subject = SB.SUBJECTS[subjectKey];
+    if (!year || !subject) window.location.replace("keystage.html");
+
+    const mark = document.getElementById("mark");
+    const quiz = document.getElementById("quiz");
+    SB.mountMark(mark, "", "medium");
+
+    // Shuffle so the questions come in a different order each time.
+    const shuffle = (list) => [...list].sort(() => Math.random() - 0.5);
+    const questions = shuffle((QUESTIONS[`year${year}`] || {})[subjectKey] || []);
+
+    let index = 0;
+    let firstTry = true;
+    let scoreThisRound = 0;
+
+    function showQuestion() {
+      const q = questions[index];
+      firstTry = true;
+      SB.markSay(mark, "You can do it! Press the hint button if you get stuck.");
+
+      quiz.innerHTML = `
+        <div class="quiz-meta">Year ${year} · ${subject.emoji} ${subject.name} · Question ${index + 1} of ${questions.length}</div>
+        <h2 class="question-text"></h2>
+        ${q.image ? `<img class="question-img" src="${q.image}" alt="Picture for the question">` : ""}
+        <div class="answers"></div>
+        <div class="quiz-buttons">
+          <button class="btn hint" id="hint-btn">🤖 Ask Mark for a hint</button>
+          <button class="btn go" id="next-btn" hidden>Next ➡</button>
+        </div>`;
+      quiz.querySelector(".question-text").textContent = q.question;
+
+      const answers = quiz.querySelector(".answers");
+      shuffle(q.choices).forEach((choice) => {
+        const btn = document.createElement("button");
+        btn.className = "answer-btn";
+        btn.textContent = choice;
+        btn.addEventListener("click", () => checkAnswer(btn, choice, q));
+        answers.appendChild(btn);
+      });
+
+      document.getElementById("hint-btn").addEventListener("click", () =>
+        SB.markSay(mark, q.hint || "Read the question again slowly. You've got this!"));
+      document.getElementById("next-btn").addEventListener("click", () => {
+        index++;
+        index < questions.length ? showQuestion() : showFinished();
+      });
+    }
+
+    function checkAnswer(btn, choice, q) {
+      if (choice === q.answer) {
+        btn.classList.add("right", "pop");
+        quiz.querySelectorAll(".answer-btn").forEach((b) => (b.disabled = true));
+        scoreThisRound += SB.addPoints(subjectKey, year, SB.POINTS_PER_QUESTION);
+        SB.markSay(mark, firstTry
+          ? `Brilliant! +${SB.POINTS_PER_QUESTION} points! ⭐`
+          : `You got it! +${SB.POINTS_PER_QUESTION} points! Well done for not giving up! ⭐`);
+        document.getElementById("hint-btn").hidden = true;
+        document.getElementById("next-btn").hidden = false;
+      } else {
+        btn.classList.add("wrong");
+        btn.disabled = true;
+        firstTry = false;
+        const lost = -SB.addPoints(subjectKey, year, -SB.POINTS_LOST);
+        SB.markSay(mark, lost > 0
+          ? `Oops, not quite! -${lost} points. Try another one. Want a hint?`
+          : "Not quite! Try another one. Want a hint?");
+      }
+    }
+
+    function showFinished() {
+      SB.markSay(mark, `All done! You got ${scoreThisRound} points this round. 🎉`);
+      quiz.innerHTML = `
+        <h2>Great work!</h2>
+        <p class="lead">You finished the ${subject.name} questions.</p>
+        <div class="quiz-buttons">
+          <button class="btn go" onclick="location.reload()">Play again</button>
+          <a class="btn secondary" href="subject.html" style="text-decoration:none">Pick another subject</a>
+          <a class="btn" href="points.html" style="text-decoration:none">See my points</a>
+        </div>`;
+    }
+
+    if (questions.length === 0) {
+      SB.markSay(mark, `Questions for Year ${year} ${subject.name} are coming soon! Beep boop!`);
+      quiz.innerHTML = `
+        <h2>🚧 Coming soon</h2>
+        <p class="lead">Try another subject or year for now.</p>
+        <a class="btn secondary" href="subject.html" style="text-decoration:none">Pick another subject</a>`;
+    } else {
+      showQuestion();
+    }
+  </script>
+</body>
+</html>

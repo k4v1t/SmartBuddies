@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pick your year - SmartBuddies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js"></script>
+  <script>SB.requireUnlock();</script>
+</head>
+<body>
+  <main>
+    <div id="mark"></div>
+    <h1>Which year are you in?</h1>
+    <div id="years" class="choices"></div>
+  </main>
+
+  <script>
+    SB.renderHeader({ back: "keystage.html" });
+
+    const keyStage = SB.get("keyStage");
+    if (!SB.YEARS[keyStage]) window.location.replace("keystage.html");
+
+    SB.mountMark(document.getElementById("mark"), `${keyStage}! Now pick your year.`, "small");
+
+    const colours = ["var(--green)", "var(--orange)", "var(--purple)", "var(--pink)", "var(--blue)", "var(--sunny)"];
+    const yearsBox = document.getElementById("years");
+    SB.YEARS[keyStage].forEach((year) => {
+      const card = document.createElement("button");
+      card.className = "choice-card";
+      card.style.setProperty("--c", colours[year - 1]);
+      card.innerHTML = `<span class="big">Year ${year}</span>`;
+      card.addEventListener("click", () => {
+        SB.set("year", year);
+        window.location.href = "subject.html";
+      });
+      yearsBox.appendChild(card);
+    });
+  </script>
+</body>
+</html>

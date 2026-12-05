@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My points - SmartBuddies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js"></script>
+  <script>SB.requireUnlock();</script>
+</head>
+<body>
+  <main>
+    <div id="mark"></div>
+    <h1>⭐ My points ⭐</h1>
+
+    <section class="card">
+      <h2>Today's goal</h2>
+      <div class="progress"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      <p class="lead" id="goal-text" style="margin:0"></p>
+    </section>
+
+    <h2 class="section-title">Today by subject</h2>
+    <div class="stat-grid" id="today-subjects"></div>
+
+    <h2 class="section-title">All my points ever</h2>
+    <div class="stat-grid" id="all-time"></div>
+
+    <h2 class="section-title">Points by year</h2>
+    <div class="stat-grid" id="by-year"></div>
+
+    <p style="margin-top:30px"><a class="btn go" href="subject.html" style="text-decoration:none">Earn more points!</a></p>
+  </main>
+
+  <script>
+    SB.renderHeader({ back: "subject.html" });
+
+    const log = SB.log();
+    const today = SB.today();
+    const todayPts = SB.todayPoints();
+    const goal = SB.DAILY_GOAL;
+    const colours = { maths: "var(--orange)", science: "var(--green)" };
+
+    // Mark's message + goal bar
+    const left = Math.max(goal - todayPts, 0);
+    SB.mountMark(document.getElementById("mark"),
+      left === 0 ? "WOW! You reached today's goal! I'm so proud of you! 🎉"
+                 : todayPts === 0 ? "No points yet today. Let's get some!"
+                 : `Keep going! Just ${left} more points to today's goal.`,
+      "medium");
+    requestAnimationFrame(() => {
+      document.getElementById("progress-fill").style.width = `${Math.min(todayPts / goal, 1) * 100}%`;
+    });
+    document.getElementById("goal-text").textContent = `${todayPts} out of ${goal} points`;
+
+    function statCard(label, value, colour) {
+      return `<div class="stat" style="--c:${colour}"><span class="num">${value}</span>${label}</div>`;
+    }
+
+    // Today, split by subject
+    document.getElementById("today-subjects").innerHTML = Object.entries(SB.SUBJECTS)
+      .map(([key, s]) => statCard(`${s.emoji} ${s.name}`,
+        SB.sum(log.filter((e) => e.day === today && e.subject === key)), colours[key]))
+      .join("");
+
+    // All time
+    const goalDays = new Set(
+      [...new Set(log.map((e) => e.day))].filter((d) => SB.sum(log.filter((e) => e.day === d)) >= goal)
+    ).size;
+    document.getElementById("all-time").innerHTML =
+      statCard("⭐ Total points", SB.totalPoints(), "var(--sunny)") +
+      Object.entries(SB.SUBJECTS)
+        .map(([key, s]) => statCard(`${s.emoji} ${s.name}`, SB.sum(log.filter((e) => e.subject === key)), colours[key]))
+        .join("") +
+      statCard("🏆 Goal days", goalDays, "var(--purple)");
+
+    // By year (only years with points)
+    const years = [...new Set(log.map((e) => e.year))].sort();
+    document.getElementById("by-year").innerHTML = years.length
+      ? years.map((y) => statCard(`Year ${y}`, SB.sum(log.filter((e) => e.year === y)), "var(--blue)")).join("")
+      : `<p>Answer some questions to see your points here!</p>`;
+  </script>
+</body>
+</html>
