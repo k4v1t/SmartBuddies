@@ -1,6 +1,6 @@
 # SmartBuddies 🤖⭐
 
-A learning website where you answer Maths and Science questions, earn points, and get hints from **Mark Robot**.
+A learning website where you answer Maths and Science questions, earn points, and get hints from your own robot buddy (**Mark Robot** unless you build your own).
 
 ## How it works
 
@@ -9,8 +9,9 @@ A learning website where you answer Maths and Science questions, earn points, an
 3. **Year** (`year.html`): Years 1–2 for KS1, Years 3–6 for KS2.
 4. **Subject** (`subject.html`): Maths or Science.
 5. **Level** (`level.html`): Easy, Medium or Hard.
-6. **Quiz** (`quiz.html`): 10 random questions for that year, subject and level, multiple choice. One try per question: +8 (Easy), +10 (Medium) or +12 (Hard) for a right answer, -5 for a wrong one (then Mark shows the right answer). Points can go below 0. Questions and answers are shuffled each time. Mark gives hints.
-7. **Points** (`points.html`): today's goal (100 points), points by subject, level, year, and all time.
+6. **Quiz** (`quiz.html`): 10 random questions for that year, subject and level, multiple choice. One try per question: +8 (Easy), +10 (Medium) or +12 (Hard) for a right answer, -5 for a wrong one (then the robot shows the right answer). Points can go below 0. Questions and answers are shuffled each time. Your robot gives hints.
+7. **Robot workshop** (`robot.html`): build your own robot: name, colour, eyes, eye glow and something on its head. Opens after the password on your first visit; the 🤖 My robot button changes it any time.
+8. **Points** (`points.html`): today's goal (100 points), points by subject, level, year, and all time.
 
 The points box in the top corner shows today's points on every page.
 
@@ -23,7 +24,7 @@ Points are saved **in the browser on that device only**. No accounts and no pers
 | `questions/questions.csv` | **All the questions.** Edit this in Excel, Numbers or Google Sheets. |
 | `tools/build_questions.py` | Checks the questions and builds `js/questions.js` |
 | `js/questions.js` | Made automatically: don't edit by hand |
-| `js/common.js` | Shared code: password, points, levels, Mark Robot, settings |
+| `js/common.js` | Shared code: password, points, levels, the robot builder, settings |
 | `css/style.css` | Colours and look |
 | `images/` | Pictures for questions |
 

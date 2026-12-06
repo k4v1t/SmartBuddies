@@ -6,8 +6,8 @@
   <title>Quiz - SmartBuddies</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=4">
-  <script src="js/common.js?v=3"></script>
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <script src="js/common.js?v=4"></script>
   <script>SB.requireUnlock();</script>
 </head>
 <body>
@@ -53,10 +53,11 @@
         ${q.image ? `<img class="question-img" src="${q.image}" alt="Picture for the question">` : ""}
         <div class="answers"></div>
         <div class="quiz-buttons">
-          <button class="btn hint" id="hint-btn">🤖 Ask Mark for a hint</button>
+          <button class="btn hint" id="hint-btn"></button>
           <button class="btn go" id="next-btn" hidden>Next ➡</button>
         </div>`;
       quiz.querySelector(".question-text").textContent = q.question;
+      document.getElementById("hint-btn").textContent = `🤖 Ask ${SB.robotName()} for a hint`;
 
       const answers = quiz.querySelector(".answers");
       shuffle(q.choices).forEach((choice) => {
@@ -75,7 +76,7 @@
       });
     }
 
-    // One try per question: right = +10, wrong = -5 and Mark shows the right answer.
+    // One try per question: right = level points, wrong = -5, and the robot shows the right answer.
     function checkAnswer(btn, choice, q) {
       const buttons = quiz.querySelectorAll(".answer-btn");
       buttons.forEach((b) => {

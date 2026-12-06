@@ -6,7 +6,7 @@
   <title>SmartBuddies</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
   <main>
@@ -22,17 +22,18 @@
     </form>
   </main>
 
-  <script src="js/common.js?v=3"></script>
+  <script src="js/common.js?v=4"></script>
   <script>
     const mark = document.getElementById("mark");
-    SB.mountMark(mark, "Hi! I'm Mark Robot. What's the secret password?", "large");
+    SB.mountMark(mark, `Hi! I'm ${SB.robotName()}, your robot buddy. What's the secret password?`, "large");
 
     document.getElementById("password-form").addEventListener("submit", (event) => {
       event.preventDefault();
       const box = document.getElementById("password");
       if (SB.unlock(box.value)) {
         SB.markSay(mark, "Yes! That's it! In you come... 🚀");
-        setTimeout(() => (window.location.href = "keystage.html"), 900);
+        // First visit? Build a robot first.
+        setTimeout(() => (window.location.href = SB.hasRobot() ? "keystage.html" : "robot.html"), 900);
       } else {
         SB.markSay(mark, "Hmm, that's not it. Have another go!");
         box.value = "";

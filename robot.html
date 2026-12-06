@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My robot - SmartBuddies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <script src="js/common.js?v=4"></script>
+  <script>SB.requireUnlock();</script>
+</head>
+<body>
+  <main>
+    <h1>🔧 Robot workshop</h1>
+    <p class="lead" id="intro">Build your very own robot buddy!</p>
+
+    <div class="workshop">
+      <section class="workshop-preview card">
+        <div id="preview"></div>
+      </section>
+
+      <section class="card">
+        <div class="part">
+          <h2>Name</h2>
+          <input id="name" class="text-input name-input" maxlength="12" autocomplete="off" aria-label="Robot name">
+        </div>
+        <div class="part"><h2>Colour</h2><div class="options" id="colour"></div></div>
+        <div class="part"><h2>Eyes</h2><div class="options" id="eyes"></div></div>
+        <div class="part"><h2>Eye glow</h2><div class="options" id="glow"></div></div>
+        <div class="part"><h2>On my head</h2><div class="options" id="head"></div></div>
+
+        <div class="workshop-buttons">
+          <button class="btn secondary" id="surprise">🎲 Surprise me!</button>
+          <button class="btn go" id="done">All done! ➡</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const firstTime = !SB.hasRobot();
+    SB.renderHeader({ back: firstTime ? null : "keystage.html" });
+    if (firstTime) document.getElementById("intro").textContent =
+      "Before we start, build your very own robot buddy! You can change it any time with the 🤖 button.";
+
+    let robot = SB.getRobot();
+    const preview = document.getElementById("preview");
+    const nameBox = document.getElementById("name");
+    nameBox.value = robot.name;
+
+    function draw(words) {
+      SB.mountMark(preview, words || `Hi! I'm ${robot.name}!`, "large", robot);
+      // show which options are picked
+      for (const part of ["colour", "eyes", "glow", "head"]) {
+        document.querySelectorAll(`#${part} .option`).forEach((b) =>
+          b.setAttribute("aria-pressed", String(b.dataset.value === robot[part])));
+      }
+    }
+
+    // Make a button for every option
+    for (const [part, options] of Object.entries(SB.ROBOT_PARTS)) {
+      const box = document.getElementById(part);
+      for (const [value, opt] of Object.entries(options)) {
+        const b = document.createElement("button");
+        b.className = "option";
+        b.dataset.value = value;
+        if (part === "colour") b.innerHTML = `<span class="swatch" style="background:${opt.fill}"></span>`;
+        else if (part === "glow") b.innerHTML = `<span class="swatch" style="background:${opt.colour}"></span>`;
+        else b.innerHTML = `<span class="icon">${opt.emoji}</span>`;
+        b.append(opt.name);
+        b.addEventListener("click", () => {
+          robot[part] = value;
+          draw(["Ooh, I like it!", "Looking good!", "Wow, cool!", "Yes! That's me!"][Math.floor(Math.random() * 4)]);
+        });
+        box.appendChild(b);
+      }
+    }
+
+    nameBox.addEventListener("input", () => {
+      robot.name = SB.cleanName(nameBox.value);
+      SB.markSay(preview, `Hi! I'm ${robot.name}!`);
+    });
+
+    document.getElementById("surprise").addEventListener("click", () => {
+      const pick = (obj) => { const keys = Object.keys(obj); return keys[Math.floor(Math.random() * keys.length)]; };
+      for (const part of ["colour", "eyes", "glow", "head"]) robot[part] = pick(SB.ROBOT_PARTS[part]);
+      draw("Ta-da! A brand new me!");
+    });
+
+    document.getElementById("done").addEventListener("click", () => {
+      robot.name = SB.cleanName(nameBox.value);
+      SB.saveRobot(robot);
+      draw(`Thanks! I'm ${robot.name} and I'm ready to learn with you!`);
+      setTimeout(() => (window.location.href = "keystage.html"), 1200);
+    });
+
+    draw();
+  </script>
+</body>
+</html>

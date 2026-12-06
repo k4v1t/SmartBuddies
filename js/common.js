@@ -70,45 +70,130 @@ const SB = (() => {
   function todayPoints() { return sum(log().filter((e) => e.day === today())); }
   function totalPoints() { return sum(log()); }
 
-  // ---------- MARK ROBOT ----------
-  const MARK_SVG = `
-  <svg class="mark-svg" viewBox="0 0 120 140" role="img" aria-label="Mark Robot">
+  // ---------- ROBOT BUDDY ----------
+  // Every child can build their own robot on robot.html. Mark is the default.
+  const ROBOT_PARTS = {
+    colour: {
+      yellow: { name: "Sunny yellow", fill: "#ffc928", stroke: "#d99a00" },
+      blue:   { name: "Sky blue",     fill: "#7cc4ff", stroke: "#2f7fd1" },
+      pink:   { name: "Bubblegum",    fill: "#ff9ec4", stroke: "#e0568f" },
+      green:  { name: "Leafy green",  fill: "#7fe0a0", stroke: "#2f9e5e" },
+      purple: { name: "Grape",        fill: "#b79cff", stroke: "#7a52e0" },
+      orange: { name: "Tangerine",    fill: "#ffab5c", stroke: "#e07a1f" },
+      silver: { name: "Silver",       fill: "#d5dbe5", stroke: "#8a94a6" },
+    },
+    eyes: {
+      oval:   { name: "Oval",   emoji: "⬮" },
+      round:  { name: "Round",  emoji: "●" },
+      hearts: { name: "Hearts", emoji: "♥" },
+      stars:  { name: "Stars",  emoji: "★" },
+      happy:  { name: "Happy",  emoji: "^^" },
+    },
+    glow: {
+      blue:   { name: "Blue",   colour: "#6fb6ff" },
+      green:  { name: "Green",  colour: "#6dffb0" },
+      pink:   { name: "Pink",   colour: "#ff8fd0" },
+      orange: { name: "Orange", colour: "#ffb35c" },
+    },
+    head: {
+      antenna: { name: "Antenna", emoji: "📡" },
+      bow:     { name: "Bow",     emoji: "🎀" },
+      crown:   { name: "Crown",   emoji: "👑" },
+      cap:     { name: "Cap",     emoji: "🧢" },
+      tophat:  { name: "Top hat", emoji: "🎩" },
+      none:    { name: "Nothing", emoji: "🚫" },
+    },
+  };
+  const DEFAULT_ROBOT = { name: "Mark", colour: "yellow", eyes: "oval", glow: "blue", head: "antenna" };
+
+  // Names: letters, numbers, spaces and - only, up to 12 characters.
+  function cleanName(name) {
+    const cleaned = String(name || "").replace(/[^\p{L}\p{N} \-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 12);
+    return cleaned || DEFAULT_ROBOT.name;
+  }
+  function getRobot() {
+    const saved = get("robot") || {};
+    const robot = { ...DEFAULT_ROBOT, ...saved };
+    for (const part of ["colour", "eyes", "glow", "head"]) {
+      if (!ROBOT_PARTS[part][robot[part]]) robot[part] = DEFAULT_ROBOT[part];
+    }
+    robot.name = cleanName(robot.name);
+    return robot;
+  }
+  function saveRobot(robot) { set("robot", { ...getRobot(), ...robot, name: cleanName(robot.name) }); }
+  function hasRobot() { return !!get("robot"); }
+  function robotName() { return getRobot().name; }
+
+  let svgCount = 0;
+  function robotSVG(robot = getRobot()) {
+    const c = ROBOT_PARTS.colour[robot.colour];
+    const glow = ROBOT_PARTS.glow[robot.glow].colour;
+    const id = `robot-glow-${++svgCount}`;
+    const dark = "#2b2d3f";
+
+    function eye(cx, cy) {
+      switch (robot.eyes) {
+        case "round":  return `<circle cx="${cx}" cy="${cy}" r="7.5" fill="${glow}"/>`;
+        case "hearts": return `<path d="M${cx} ${cy + 7} C${cx - 11} ${cy - 1} ${cx - 7} ${cy - 10} ${cx} ${cy - 4} C${cx + 7} ${cy - 10} ${cx + 11} ${cy - 1} ${cx} ${cy + 7} Z" fill="${glow}"/>`;
+        case "stars": {
+          const pts = [];
+          for (let i = 0; i < 10; i++) {
+            const r = i % 2 ? 3.6 : 9, a = Math.PI / 5 * i - Math.PI / 2;
+            pts.push(`${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`);
+          }
+          return `<polygon points="${pts.join(" ")}" fill="${glow}"/>`;
+        }
+        case "happy":  return `<path d="M${cx - 7} ${cy + 3} Q${cx} ${cy - 8} ${cx + 7} ${cy + 3}" stroke="${glow}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+        default:       return `<rect x="${cx - 6.5}" y="${cy - 10.5}" width="13" height="21" rx="6.5" fill="${glow}"/>`;
+      }
+    }
+
+    const heads = {
+      antenna: `<line x1="60" y1="20" x2="60" y2="8" stroke="${dark}" stroke-width="4" stroke-linecap="round"/>
+                <circle class="mark-bulb" cx="60" cy="7" r="6" fill="${glow}"/>`,
+      bow: `<path d="M60 16 L42 6 L44 26 Z M60 16 L78 6 L76 26 Z" fill="#ff4f81" stroke="#c9285a" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="60" cy="16" r="6" fill="#ff4f81" stroke="#c9285a" stroke-width="2.5"/>`,
+      crown: `<path d="M38 22 L36 2 L48 12 L60 -2 L72 12 L84 2 L82 22 Z" fill="#ffd23f" stroke="#c28a00" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="60" cy="13" r="3" fill="#ff4f81"/>`,
+      cap: `<path d="M26 26 Q60 -10 94 26 Z" fill="#3a5bd9" stroke="#26409e" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="80" y="20" width="32" height="7" rx="3.5" fill="#26409e"/>
+            <circle cx="60" cy="8" r="3" fill="#26409e"/>`,
+      tophat: `<rect x="40" y="-8" width="40" height="26" rx="3" fill="#23264a"/>
+               <rect x="40" y="10" width="40" height="5" fill="#e0567f"/>
+               <rect x="30" y="16" width="60" height="7" rx="3.5" fill="#23264a"/>`,
+      none: "",
+    };
+
+    return `
+  <svg class="mark-svg" viewBox="0 -10 120 150" role="img" aria-label="${robot.name}, your robot buddy">
     <defs>
-      <filter id="mark-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <filter id="${id}" x="-50%" y="-50%" width="200%" height="200%">
         <feGaussianBlur stdDeviation="2.2" result="blur"/>
         <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
       </filter>
     </defs>
-    <!-- antenna -->
-    <line x1="60" y1="20" x2="60" y2="8" stroke="#2b2d3f" stroke-width="4" stroke-linecap="round"/>
-    <circle class="mark-bulb" cx="60" cy="7" r="6" fill="#6fb6ff"/>
-    <!-- arms -->
-    <rect class="mark-arm-l" x="15" y="90" width="13" height="28" rx="6.5" fill="#ffc928" stroke="#d99a00" stroke-width="3"/>
-    <rect class="mark-arm-r" x="92" y="90" width="13" height="28" rx="6.5" fill="#ffc928" stroke="#d99a00" stroke-width="3"/>
-    <!-- feet -->
-    <rect x="35" y="122" width="20" height="13" rx="6" fill="#2b2d3f"/>
-    <rect x="65" y="122" width="20" height="13" rx="6" fill="#2b2d3f"/>
-    <!-- body -->
-    <rect x="50" y="80" width="20" height="8" fill="#2b2d3f"/>
-    <rect x="29" y="86" width="62" height="40" rx="16" fill="#ffc928" stroke="#d99a00" stroke-width="3.5"/>
+    ${robot.head === "antenna" ? heads.antenna : ""}
+    <rect class="mark-arm-l" x="15" y="90" width="13" height="28" rx="6.5" fill="${c.fill}" stroke="${c.stroke}" stroke-width="3"/>
+    <rect class="mark-arm-r" x="92" y="90" width="13" height="28" rx="6.5" fill="${c.fill}" stroke="${c.stroke}" stroke-width="3"/>
+    <rect x="35" y="122" width="20" height="13" rx="6" fill="${dark}"/>
+    <rect x="65" y="122" width="20" height="13" rx="6" fill="${dark}"/>
+    <rect x="50" y="80" width="20" height="8" fill="${dark}"/>
+    <rect x="29" y="86" width="62" height="40" rx="16" fill="${c.fill}" stroke="${c.stroke}" stroke-width="3.5"/>
     <rect x="45" y="96" width="30" height="15" rx="6" fill="#1b1d2e"/>
-    <circle class="mark-heart" cx="60" cy="103.5" r="4" fill="#6fb6ff" filter="url(#mark-glow)"/>
-    <!-- head -->
-    <rect x="12" y="18" width="96" height="64" rx="30" fill="#ffc928" stroke="#d99a00" stroke-width="3.5"/>
+    <circle class="mark-heart" cx="60" cy="103.5" r="4" fill="${glow}" filter="url(#${id})"/>
+    <rect x="12" y="18" width="96" height="64" rx="30" fill="${c.fill}" stroke="${c.stroke}" stroke-width="3.5"/>
     <ellipse cx="36" cy="26" rx="12" ry="4" fill="#fff" opacity="0.45"/>
-    <!-- screen face -->
     <rect x="23" y="30" width="74" height="42" rx="19" fill="#1b1d2e"/>
-    <g class="mark-eyes" filter="url(#mark-glow)">
-      <rect x="38" y="38" width="13" height="21" rx="6.5" fill="#6fb6ff"/>
-      <rect x="69" y="38" width="13" height="21" rx="6.5" fill="#6fb6ff"/>
-    </g>
-    <path d="M52 64 Q60 68.5 68 64" stroke="#6fb6ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <g class="mark-eyes" filter="url(#${id})">${eye(44.5, 48.5)}${eye(75.5, 48.5)}</g>
+    <path d="M52 64 Q60 68.5 68 64" stroke="${glow}" stroke-width="3" fill="none" stroke-linecap="round"/>
+    ${robot.head !== "antenna" ? heads[robot.head] : ""}
   </svg>`;
+  }
 
-  // Makes Mark appear inside an element, with a speech bubble.
-  function mountMark(el, words, size = "medium") {
+  // Makes the child's robot appear inside an element, with a speech bubble.
+  function mountMark(el, words, size = "medium", robot) {
     el.classList.add("mark", `mark-${size}`);
-    el.innerHTML = `${MARK_SVG}<div class="bubble" aria-live="polite"></div>`;
+    el.innerHTML = `${robotSVG(robot)}<div class="bubble" aria-live="polite"></div>`;
     if (words) markSay(el, words);
   }
   function markSay(el, words) {
@@ -126,7 +211,10 @@ const SB = (() => {
     header.innerHTML = `
       ${back ? `<a class="back-btn" href="${back}">⬅ Back</a>` : `<span></span>`}
       <a class="logo" href="keystage.html">Smart<span>Buddies</span></a>
-      ${showPoints ? `<a class="points-corner" href="points.html" title="See my points"></a>` : `<span></span>`}`;
+      <span class="top-right">
+        <a class="robot-btn" href="robot.html" title="Change my robot">🤖 <span>My robot</span></a>
+        ${showPoints ? `<a class="points-corner" href="points.html" title="See my points"></a>` : ""}
+      </span>`;
     document.body.prepend(header);
     updatePointsCorner();
   }
@@ -148,5 +236,6 @@ const SB = (() => {
     get, set, today, unlock, requireUnlock,
     addPoints, log, sum, todayPoints, totalPoints,
     mountMark, markSay, renderHeader, updatePointsCorner,
+    ROBOT_PARTS, DEFAULT_ROBOT, getRobot, saveRobot, hasRobot, robotName, robotSVG, cleanName,
   };
 })();
