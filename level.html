@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pick a level - SmartBuddies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js"></script>
+  <script>SB.requireUnlock();</script>
+</head>
+<body>
+  <main>
+    <div id="mark"></div>
+    <h1>How tricky do you want it?</h1>
+    <div id="levels" class="choices"></div>
+  </main>
+
+  <script>
+    SB.renderHeader({ back: "subject.html" });
+
+    const year = SB.get("year");
+    const subject = SB.SUBJECTS[SB.get("subject")];
+    if (!year || !subject) window.location.replace("keystage.html");
+
+    SB.mountMark(document.getElementById("mark"),
+      `Year ${year} ${subject ? subject.name : ""}! Pick Easy, Medium or Hard.`, "small");
+
+    const blurbs = { easy: "A nice warm-up", medium: "A bit of a challenge", hard: "For super brains!" };
+    const box = document.getElementById("levels");
+    Object.entries(SB.LEVELS).forEach(([key, level]) => {
+      const card = document.createElement("button");
+      card.className = "choice-card";
+      card.style.setProperty("--c", level.colour);
+      card.innerHTML = `<span class="emoji">${level.emoji}</span><span class="big">${level.name}</span><span class="small">${blurbs[key]}</span>`;
+      card.addEventListener("click", () => {
+        SB.set("level", key);
+        window.location.href = "quiz.html";
+      });
+      box.appendChild(card);
+    });
+  </script>
+</body>
+</html>

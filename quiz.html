@@ -18,7 +18,7 @@
 
   <script src="js/questions.js"></script>
   <script>
-    SB.renderHeader({ back: "subject.html" });
+    SB.renderHeader({ back: "level.html" });
 
     const year = SB.get("year");
     const subjectKey = SB.get("subject");
@@ -31,7 +31,14 @@
 
     // Shuffle so the questions come in a different order each time.
     const shuffle = (list) => [...list].sort(() => Math.random() - 0.5);
-    const questions = shuffle((QUESTIONS[`year${year}`] || {})[subjectKey] || []);
+    const levelKey = SB.get("level");
+    const level = SB.LEVELS[levelKey];
+    if (!level) window.location.replace("level.html");
+
+    // Pick up to 10 random questions for this year, subject and level.
+    const questions = shuffle(QUESTIONS.filter((q) =>
+      q.year === Number(year) && q.subject === subjectKey && q.level === levelKey
+    )).slice(0, SB.QUESTIONS_PER_ROUND);
 
     let index = 0;
     let scoreThisRound = 0;
@@ -41,7 +48,7 @@
       SB.markSay(mark, "You can do it! Press the hint button if you get stuck.");
 
       quiz.innerHTML = `
-        <div class="quiz-meta">Year ${year} · ${subject.emoji} ${subject.name} · Question ${index + 1} of ${questions.length}</div>
+        <div class="quiz-meta">Year ${year} · ${subject.emoji} ${subject.name} · ${level.name} · Question ${index + 1} of ${questions.length}</div>
         <h2 class="question-text"></h2>
         ${q.image ? `<img class="question-img" src="${q.image}" alt="Picture for the question">` : ""}
         <div class="answers"></div>
@@ -78,11 +85,11 @@
 
       if (choice === q.answer) {
         btn.classList.add("pop");
-        scoreThisRound += SB.addPoints(subjectKey, year, SB.POINTS_PER_QUESTION);
+        scoreThisRound += SB.addPoints(subjectKey, year, SB.POINTS_PER_QUESTION, levelKey);
         SB.markSay(mark, `Brilliant! +${SB.POINTS_PER_QUESTION} points! ⭐`);
       } else {
         btn.classList.add("wrong");
-        scoreThisRound += SB.addPoints(subjectKey, year, -SB.POINTS_LOST);
+        scoreThisRound += SB.addPoints(subjectKey, year, -SB.POINTS_LOST, levelKey);
         SB.markSay(mark, `Oops, not quite! -${SB.POINTS_LOST} points. The right answer is ${q.answer}. You'll get the next one!`);
       }
 
@@ -97,16 +104,18 @@
         <p class="lead">You finished the ${subject.name} questions.</p>
         <div class="quiz-buttons">
           <button class="btn go" onclick="location.reload()">Play again</button>
-          <a class="btn secondary" href="subject.html" style="text-decoration:none">Pick another subject</a>
+          <a class="btn secondary" href="level.html" style="text-decoration:none">Try another level</a>
           <a class="btn" href="points.html" style="text-decoration:none">See my points</a>
         </div>`;
     }
 
-    if (questions.length === 0) {
-      SB.markSay(mark, `Questions for Year ${year} ${subject.name} are coming soon! Beep boop!`);
+    if (!year || !subject || !level) {
+      // missing a choice: we're already on our way back to pick it
+    } else if (questions.length === 0) {
+      SB.markSay(mark, `${level.name} questions for Year ${year} ${subject.name} are coming soon! Beep boop!`);
       quiz.innerHTML = `
         <h2>🚧 Coming soon</h2>
-        <p class="lead">Try another subject or year for now.</p>
+        <p class="lead">Try another level or subject for now.</p>
         <a class="btn secondary" href="subject.html" style="text-decoration:none">Pick another subject</a>`;
     } else {
       showQuestion();

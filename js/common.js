@@ -14,6 +14,12 @@ const SB = (() => {
     maths:   { name: "Maths",   emoji: "🔢" },
     science: { name: "Science", emoji: "🔬" },
   };
+  const LEVELS = {
+    easy:   { name: "Easy",   emoji: "🌟",       colour: "var(--green)" },
+    medium: { name: "Medium", emoji: "🌟🌟",     colour: "var(--orange)" },
+    hard:   { name: "Hard",   emoji: "🌟🌟🌟",   colour: "var(--pink)" },
+  };
+  const QUESTIONS_PER_ROUND = 10;
 
   // ---------- SAVING (in this browser only) ----------
   const STORE_KEY = "smartbuddies";
@@ -51,10 +57,10 @@ const SB = (() => {
   // ---------- POINTS ----------
   // Every time points change we write down: day, subject, year, points.
   // Right answers add points, wrong answers take points away (can go below 0).
-  function addPoints(subject, year, points) {
+  function addPoints(subject, year, points, level) {
     const d = load();
     d.log = d.log || [];
-    d.log.push({ day: today(), subject, year, points });
+    d.log.push({ day: today(), subject, year, level, points });
     save(d);
     updatePointsCorner();
     return points;
@@ -138,7 +144,7 @@ const SB = (() => {
   }
 
   return {
-    POINTS_PER_QUESTION, POINTS_LOST, DAILY_GOAL, YEARS, SUBJECTS,
+    POINTS_PER_QUESTION, POINTS_LOST, DAILY_GOAL, YEARS, SUBJECTS, LEVELS, QUESTIONS_PER_ROUND,
     get, set, today, unlock, requireUnlock,
     addPoints, log, sum, todayPoints, totalPoints,
     mountMark, markSay, renderHeader, updatePointsCorner,

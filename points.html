@@ -27,6 +27,9 @@
     <h2 class="section-title">All my points ever</h2>
     <div class="stat-grid" id="all-time"></div>
 
+    <h2 class="section-title">Points by level</h2>
+    <div class="stat-grid" id="by-level"></div>
+
     <h2 class="section-title">Points by year</h2>
     <div class="stat-grid" id="by-year"></div>
 
@@ -74,6 +77,11 @@
         .map(([key, s]) => statCard(`${s.emoji} ${s.name}`, SB.sum(log.filter((e) => e.subject === key)), colours[key]))
         .join("") +
       statCard("🏆 Goal days", goalDays, "var(--purple)");
+
+    // By level
+    document.getElementById("by-level").innerHTML = Object.entries(SB.LEVELS)
+      .map(([key, l]) => statCard(`${l.emoji} ${l.name}`, SB.sum(log.filter((e) => e.level === key)), l.colour))
+      .join("");
 
     // By year (only years with points)
     const years = [...new Set(log.map((e) => e.year))].sort();

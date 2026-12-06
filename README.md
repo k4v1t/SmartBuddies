@@ -8,8 +8,9 @@ A learning website where you answer Maths and Science questions, earn points, an
 2. **Key stage** (`keystage.html`): pick KS1 or KS2.
 3. **Year** (`year.html`): Years 1–2 for KS1, Years 3–6 for KS2.
 4. **Subject** (`subject.html`): Maths or Science.
-5. **Quiz** (`quiz.html`): multiple choice. One try per question: +10 points for a right answer, -5 for a wrong one (then Mark shows the right answer). Points can go below 0. Questions and answers are shuffled each time. Mark gives hints.
-6. **Points** (`points.html`): today's goal (100 points), points by subject, by year, and all time.
+5. **Level** (`level.html`): Easy, Medium or Hard.
+6. **Quiz** (`quiz.html`): 10 random questions for that year, subject and level, multiple choice. One try per question: +10 points for a right answer, -5 for a wrong one (then Mark shows the right answer). Points can go below 0. Questions and answers are shuffled each time. Mark gives hints.
+7. **Points** (`points.html`): today's goal (100 points), points by subject, level, year, and all time.
 
 The points box in the top corner shows today's points on every page.
 
@@ -19,25 +20,35 @@ Points are saved **in the browser on that device only**. No accounts and no pers
 
 | File | What it does |
 |---|---|
-| `js/questions.js` | **All the questions.** Add new ones here. |
-| `js/common.js` | Shared code: password, points, Mark Robot, settings |
+| `questions/questions.csv` | **All the questions.** Edit this in Excel, Numbers or Google Sheets. |
+| `tools/build_questions.py` | Checks the questions and builds `js/questions.js` |
+| `js/questions.js` | Made automatically: don't edit by hand |
+| `js/common.js` | Shared code: password, points, levels, Mark Robot, settings |
 | `css/style.css` | Colours and look |
 | `images/` | Pictures for questions |
 
-## Adding a question
+## Adding or changing questions
 
-Open `js/questions.js`, find the year and subject, and add:
+1. Open `questions/questions.csv` and add a row:
 
-```js
-{
-  question: "What is 5 + 5?",
-  choices: ["8", "9", "10", "11"],
-  answer: "10",
-  hint: "Count all your fingers!",
-},
-```
+   | id | year | subject | level | topic | question | answer | wrong_1 | wrong_2 | wrong_3 | hint | image |
+   |---|---|---|---|---|---|---|---|---|---|---|---|
+   | y2-maths-easy-11 | 2 | maths | easy | Adding | What is 5 + 5? | 10 | 9 | 11 | 55 | Count all your fingers! | |
 
-For a picture, put it in `images/` and add `image: "images/your-picture.png",`.
+   - `subject` is `maths` or `science`; `level` is `easy`, `medium` or `hard`.
+   - `id` must be different for every question.
+   - For a picture, put it in `images/` and write `images/your-picture.png` in the `image` column.
+   - Save it as **CSV** (not .xlsx or .numbers).
+
+2. Run the checker:
+
+   ```bash
+   python3 tools/build_questions.py
+   ```
+
+   It tells you exactly which row to fix if something is wrong. When it says ✅, the website is updated.
+
+The questions follow the National Curriculum for England (KS1 and KS2), with 10 questions for every year, subject and level to start with.
 
 ## Trying it on your computer
 
