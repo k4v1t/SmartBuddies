@@ -121,6 +121,14 @@ p.lead { font-size: 1.25rem; margin: 0 0 24px; }
 .choice-card .emoji { font-size: 3rem; display: block; }
 .choice-card .big { font-size: 1.9rem; font-weight: 700; display: block; }
 .choice-card .small { font-size: 1rem; opacity: 0.75; }
+.choice-card .points-tag {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: var(--sunny);
+  font-weight: 700;
+}
 
 /* ---------- Buttons + inputs ---------- */
 .btn {

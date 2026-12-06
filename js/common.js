@@ -6,7 +6,6 @@
 const SB = (() => {
   // ---------- SETTINGS ----------
   const PASSWORD = "SmartBuddies";      // not case-sensitive, so "smartbuddies" works too
-  const POINTS_PER_QUESTION = 10;  // for a right answer
   const POINTS_LOST = 5;           // for a wrong answer
   const DAILY_GOAL = 100;
   const YEARS = { KS1: [1, 2], KS2: [3, 4, 5, 6] };
@@ -14,10 +13,11 @@ const SB = (() => {
     maths:   { name: "Maths",   emoji: "🔢" },
     science: { name: "Science", emoji: "🔬" },
   };
+  // points = what you get for a right answer at that level
   const LEVELS = {
-    easy:   { name: "Easy",   emoji: "🌟",       colour: "var(--green)" },
-    medium: { name: "Medium", emoji: "🌟🌟",     colour: "var(--orange)" },
-    hard:   { name: "Hard",   emoji: "🌟🌟🌟",   colour: "var(--pink)" },
+    easy:   { name: "Easy",   emoji: "🌟",       colour: "var(--green)",  points: 8 },
+    medium: { name: "Medium", emoji: "🌟🌟",     colour: "var(--orange)", points: 10 },
+    hard:   { name: "Hard",   emoji: "🌟🌟🌟",   colour: "var(--pink)",   points: 12 },
   };
   const QUESTIONS_PER_ROUND = 10;
 
@@ -144,7 +144,7 @@ const SB = (() => {
   }
 
   return {
-    POINTS_PER_QUESTION, POINTS_LOST, DAILY_GOAL, YEARS, SUBJECTS, LEVELS, QUESTIONS_PER_ROUND,
+    POINTS_LOST, DAILY_GOAL, YEARS, SUBJECTS, LEVELS, QUESTIONS_PER_ROUND,
     get, set, today, unlock, requireUnlock,
     addPoints, log, sum, todayPoints, totalPoints,
     mountMark, markSay, renderHeader, updatePointsCorner,

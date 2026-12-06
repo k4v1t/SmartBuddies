@@ -6,8 +6,8 @@
   <title>Pick a level - SmartBuddies</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2">
-  <script src="js/common.js?v=2"></script>
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <script src="js/common.js?v=3"></script>
   <script>SB.requireUnlock();</script>
 </head>
 <body>
@@ -33,7 +33,7 @@
       const card = document.createElement("button");
       card.className = "choice-card";
       card.style.setProperty("--c", level.colour);
-      card.innerHTML = `<span class="emoji">${level.emoji}</span><span class="big">${level.name}</span><span class="small">${blurbs[key]}</span>`;
+      card.innerHTML = `<span class="emoji">${level.emoji}</span><span class="big">${level.name}</span><span class="small">${blurbs[key]}</span><span class="points-tag">+${level.points} points</span>`;
       card.addEventListener("click", () => {
         SB.set("level", key);
         window.location.href = "quiz.html";

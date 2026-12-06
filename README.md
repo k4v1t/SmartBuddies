@@ -9,7 +9,7 @@ A learning website where you answer Maths and Science questions, earn points, an
 3. **Year** (`year.html`): Years 1–2 for KS1, Years 3–6 for KS2.
 4. **Subject** (`subject.html`): Maths or Science.
 5. **Level** (`level.html`): Easy, Medium or Hard.
-6. **Quiz** (`quiz.html`): 10 random questions for that year, subject and level, multiple choice. One try per question: +10 points for a right answer, -5 for a wrong one (then Mark shows the right answer). Points can go below 0. Questions and answers are shuffled each time. Mark gives hints.
+6. **Quiz** (`quiz.html`): 10 random questions for that year, subject and level, multiple choice. One try per question: +8 (Easy), +10 (Medium) or +12 (Hard) for a right answer, -5 for a wrong one (then Mark shows the right answer). Points can go below 0. Questions and answers are shuffled each time. Mark gives hints.
 7. **Points** (`points.html`): today's goal (100 points), points by subject, level, year, and all time.
 
 The points box in the top corner shows today's points on every page.
