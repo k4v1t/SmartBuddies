@@ -10,8 +10,8 @@ A learning website where you answer Maths and Science questions, earn points, an
 4. **Subject** (`subject.html`): Maths or Science.
 5. **Level** (`level.html`): Easy, Medium or Hard.
 6. **Quiz** (`quiz.html`): 10 random questions for that year, subject and level, multiple choice. One try per question: +8 (Easy), +10 (Medium) or +12 (Hard) for a right answer, -5 for a wrong one (then the robot shows the right answer). Points can go below 0. Questions and answers are shuffled each time. Your robot gives hints.
-7. **Robot workshop** (`robot.html`): build your own robot: name, colour, eyes, eye glow and something on its head. Opens after the password on your first visit; the 🤖 My robot button changes it any time.
-8. **Points** (`points.html`): today's goal (100 points), points by subject, level, year, and all time.
+7. **Robot workshop** (`robot.html`): build your own robot: name, colour, eyes, eye glow and something on its head. Opens after the password on your first visit; the 🤖 My robot button changes it any time. Some parts are locked at first and unlock with points or goal days (days you reach 100 points); the list is `UNLOCKS` near the top of `js/common.js`.
+8. **Points** (`points.html`): today's goal (100 points), points by subject, level, year, and all time, plus robot rewards: what unlocks next and a trophy shelf.
 
 The points box in the top corner shows today's points on every page.
 

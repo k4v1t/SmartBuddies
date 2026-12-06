@@ -6,8 +6,8 @@
   <title>My robot - SmartBuddies</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=5">
-  <script src="js/common.js?v=4"></script>
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <script src="js/common.js?v=5"></script>
   <script>SB.requireUnlock();</script>
 </head>
 <body>
@@ -29,6 +29,8 @@
         <div class="part"><h2>Eyes</h2><div class="options" id="eyes"></div></div>
         <div class="part"><h2>Eye glow</h2><div class="options" id="glow"></div></div>
         <div class="part"><h2>On my head</h2><div class="options" id="head"></div></div>
+        <div class="part"><h2>Extras <small style="font-weight:400;font-size:0.9rem">(pick as many as you like)</small></h2><div class="options" id="extras"></div></div>
+        <p style="margin:0 0 6px;opacity:0.8">🔒 Earn points and reach your daily goal to unlock more!</p>
 
         <div class="workshop-buttons">
           <button class="btn secondary" id="surprise">🎲 Surprise me!</button>
@@ -49,15 +51,22 @@
     const nameBox = document.getElementById("name");
     nameBox.value = robot.name;
 
+    const saved = SB.getRobot();   // parts you're already wearing are always allowed
+    const canUse = (part, value) =>
+      SB.isUnlocked(part, value) || (part === "extras" ? saved.extras.includes(value) : saved[part] === value);
+
     function draw(words) {
       SB.mountMark(preview, words || `Hi! I'm ${robot.name}!`, "large", robot);
       // show which options are picked
-      for (const part of ["colour", "eyes", "glow", "head"]) {
-        document.querySelectorAll(`#${part} .option`).forEach((b) =>
-          b.setAttribute("aria-pressed", String(b.dataset.value === robot[part])));
+      for (const part of Object.keys(SB.ROBOT_PARTS)) {
+        document.querySelectorAll(`#${part} .option`).forEach((b) => {
+          const on = part === "extras" ? robot.extras.includes(b.dataset.value) : b.dataset.value === robot[part];
+          b.setAttribute("aria-pressed", String(on));
+        });
       }
     }
 
+    const cheers = ["Ooh, I like it!", "Looking good!", "Wow, cool!", "Yes! That's me!"];
     // Make a button for every option
     for (const [part, options] of Object.entries(SB.ROBOT_PARTS)) {
       const box = document.getElementById(part);
@@ -65,13 +74,29 @@
         const b = document.createElement("button");
         b.className = "option";
         b.dataset.value = value;
-        if (part === "colour") b.innerHTML = `<span class="swatch" style="background:${opt.fill}"></span>`;
-        else if (part === "glow") b.innerHTML = `<span class="swatch" style="background:${opt.colour}"></span>`;
-        else b.innerHTML = `<span class="icon">${opt.emoji}</span>`;
+        b.innerHTML = SB.optionIcon(part, value);
         b.append(opt.name);
+        const rule = SB.unlockRule(part, value);
+        const open = canUse(part, value);
+        if (!open) {
+          b.classList.add("locked");
+          b.insertAdjacentHTML("beforeend", `<span class="lock-note">🔒 ${SB.needs(rule)}</span>`);
+        }
         b.addEventListener("click", () => {
-          robot[part] = value;
-          draw(["Ooh, I like it!", "Looking good!", "Wow, cool!", "Yes! That's me!"][Math.floor(Math.random() * 4)]);
+          if (!open) {
+            const how = rule.points ? `get to ${rule.points} points` : `reach your daily goal on ${rule.goalDays} different days`;
+            SB.markSay(preview, `The ${opt.name} is locked! ${how[0].toUpperCase() + how.slice(1)} to unlock it. You can do it! 💪`);
+            return;
+          }
+          if (part === "extras") {
+            robot.extras = robot.extras.includes(value) ? robot.extras.filter((x) => x !== value) : [...robot.extras, value];
+          } else {
+            robot[part] = value;
+          }
+          draw(cheers[Math.floor(Math.random() * cheers.length)]);
+          if (part === "extras" && value === "dance" && robot.extras.includes("dance")) {
+            preview.classList.add("dance"); setTimeout(() => preview.classList.remove("dance"), 1200);
+          }
         });
         box.appendChild(b);
       }
@@ -83,8 +108,9 @@
     });
 
     document.getElementById("surprise").addEventListener("click", () => {
-      const pick = (obj) => { const keys = Object.keys(obj); return keys[Math.floor(Math.random() * keys.length)]; };
-      for (const part of ["colour", "eyes", "glow", "head"]) robot[part] = pick(SB.ROBOT_PARTS[part]);
+      // only picks things you've unlocked
+      const pick = (part) => { const keys = Object.keys(SB.ROBOT_PARTS[part]).filter((v) => canUse(part, v)); return keys[Math.floor(Math.random() * keys.length)]; };
+      for (const part of ["colour", "eyes", "glow", "head"]) robot[part] = pick(part);
       draw("Ta-da! A brand new me!");
     });
 

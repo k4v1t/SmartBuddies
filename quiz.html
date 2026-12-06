@@ -6,8 +6,8 @@
   <title>Quiz - SmartBuddies</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=5">
-  <script src="js/common.js?v=4"></script>
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <script src="js/common.js?v=5"></script>
   <script>SB.requireUnlock();</script>
 </head>
 <body>
@@ -88,6 +88,7 @@
         btn.classList.add("pop");
         scoreThisRound += SB.addPoints(subjectKey, year, level.points, levelKey);
         SB.markSay(mark, `Brilliant! +${level.points} points! ⭐`);
+        SB.robotCelebrate(mark);
       } else {
         btn.classList.add("wrong");
         scoreThisRound += SB.addPoints(subjectKey, year, -SB.POINTS_LOST, levelKey);
