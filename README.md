@@ -59,6 +59,14 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
+## Making sure everyone sees changes
+
+Browsers keep old copies of `css/style.css` and the `js/` files. After changing those, bump the version tag in every `.html` file (for example `?v=2` → `?v=3`) so everyone gets the new files:
+
+```bash
+sed -i '' 's/?v=2"/?v=3"/g' *.html
+```
+
 ## Publishing with GitHub Pages
 
 1. Create an empty repo called `SmartBuddies` on GitHub.

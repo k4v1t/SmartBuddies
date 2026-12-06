@@ -11,7 +11,9 @@ SmartBuddies question checker + builder.
 Never edit js/questions.js by hand: it gets replaced every time you run this.
 """
 import csv
+import hashlib
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -98,6 +100,11 @@ def main():
         f.write("const QUESTIONS = ")
         json.dump(questions, f, ensure_ascii=False, indent=1)
         f.write(";\n")
+
+    # Give questions.js a new version tag in quiz.html, so browsers fetch the new questions
+    version = hashlib.md5(JS_FILE.read_bytes()).hexdigest()[:8]
+    quiz = ROOT / "quiz.html"
+    quiz.write_text(re.sub(r'js/questions\.js(\?v=[^"]*)?"', f'js/questions.js?v={version}"', quiz.read_text(encoding="utf-8")), encoding="utf-8")
 
     # Friendly summary table
     count = Counter((q["year"], q["subject"], q["level"]) for q in questions)
