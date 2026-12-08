@@ -29,6 +29,8 @@ Points are saved **in the browser on that device only**. No accounts and no pers
 | `js/common.js` | Shared code: password, points, levels, the robot builder, settings |
 | `css/style.css` | Colours and look |
 | `images/` | Pictures for questions |
+| `fonts/` | The Fredoka font, served from the site itself (SIL Open Font License) |
+| `privacy.html` | "What we store" page, linked from every page's footer |
 
 ## Adding or changing questions
 
@@ -61,6 +63,10 @@ Double-click `index.html`, or run a local server:
 python3 -m http.server 8000
 # then open http://localhost:8000
 ```
+
+## Privacy
+
+SmartBuddies collects nothing: no accounts, cookies, analytics or adverts, and nothing is loaded from other companies (even the font is served from this site). Points, robots and unlocks are saved only in each visitor's own browser. The `privacy.html` page explains this and has a button to delete everything saved on the device. Keep it that way: don't add analytics, ads, sign-ups, comment boxes or uploads without thinking about privacy first.
 
 ## Making sure everyone sees changes
 

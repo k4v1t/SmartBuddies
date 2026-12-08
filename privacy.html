@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What we store - SmartBuddies</title>
+  <link rel="stylesheet" href="css/style.css?v=8">
+  <script src="js/common.js?v=7"></script>
+</head>
+<body>
+  <main>
+    <div id="mark"></div>
+    <h1>🔒 What we store</h1>
+
+    <section class="card privacy">
+      <p><strong>The short version:</strong> SmartBuddies doesn't collect any information about you.
+        There are no accounts, no adverts, no tracking and no cookies. Everything you do here stays
+        on the device you're using.</p>
+
+      <h2>What's saved on this device</h2>
+      <p>To make the site work, your browser keeps a few things on <em>this</em> device only:</p>
+      <ul>
+        <li>Your points, and the day, subject, year and level you earned them in</li>
+        <li>Which key stage, year, subject and level you picked last</li>
+        <li>Your robot: its name, colours and extras, and what you've unlocked</li>
+        <li>That you've typed the password (only until you close the tab)</li>
+      </ul>
+      <p>This is never sent to us or anyone else. We can't see it. If you use a different device or
+        clear your browser, it's gone.</p>
+
+      <h2>What we don't do</h2>
+      <ul>
+        <li>No sign-ups, names, emails or photos</li>
+        <li>No cookies, adverts or tracking</li>
+        <li>No fonts, pictures or code loaded from other companies: everything comes from this site</li>
+      </ul>
+
+      <h2>Who hosts the site</h2>
+      <p>SmartBuddies is hosted for free by <strong>GitHub Pages</strong>. Like most websites,
+        GitHub logs visitors' IP addresses for security. We don't see or use these logs.
+        You can read more in the
+        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.</p>
+
+      <h2>Delete everything on this device</h2>
+      <p>This clears your points, your robot and your unlocks from this device. It can't be undone.</p>
+      <p><button class="btn danger" id="wipe">🗑️ Delete my SmartBuddies data</button></p>
+      <p id="wiped" hidden><strong>Done!</strong> Everything has been cleared from this device.</p>
+    </section>
+  </main>
+
+  <script>
+    SB.renderHeader({ back: "index.html", showPoints: false });
+    SB.mountMark(document.getElementById("mark"), "Your points and your robot stay on your device. That's a promise! 🤖", "small");
+
+    document.getElementById("wipe").addEventListener("click", () => {
+      if (!confirm("Delete all your SmartBuddies points, robot and unlocks from this device? This can't be undone.")) return;
+      try { localStorage.removeItem("smartbuddies"); sessionStorage.removeItem("sb-unlocked"); } catch {}
+      document.getElementById("wipe").hidden = true;
+      document.getElementById("wiped").hidden = false;
+      SB.mountMark(document.getElementById("mark"), "All cleared! Come back and start a fresh adventure any time. 👋", "small");
+    });
+  </script>
+</body>
+</html>

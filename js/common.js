@@ -384,7 +384,11 @@ const SB = (() => {
   document.addEventListener("DOMContentLoaded", () => {
     const footer = document.createElement("footer");
     footer.className = "site-footer";
-    footer.textContent = "💛 " + DISCLAIMER;
+    footer.textContent = "💛 " + DISCLAIMER + " ";
+    const link = document.createElement("a");
+    link.href = "privacy.html";
+    link.textContent = "What we store";
+    footer.appendChild(link);
     document.body.appendChild(footer);
   });
 
