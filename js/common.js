@@ -46,12 +46,14 @@ const SB = (() => {
     if (ok) { try { sessionStorage.setItem("sb-unlocked", "yes"); } catch {} }
     return ok;
   }
-  function isUnlocked() {
+  // (Named passwordEntered so it can't clash with the robot unlock checks below.)
+  function passwordEntered() {
+    // If the browser blocks storage completely, let them in rather than trapping them on the password page.
     try { return sessionStorage.getItem("sb-unlocked") === "yes"; } catch { return true; }
   }
   // Put this at the top of every page except the password page.
   function requireUnlock() {
-    if (!isUnlocked()) window.location.replace("index.html");
+    if (!passwordEntered()) window.location.replace("index.html");
   }
 
   // ---------- POINTS ----------
