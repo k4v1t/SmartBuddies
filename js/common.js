@@ -377,7 +377,19 @@ const SB = (() => {
       </span>`;
   }
 
+  // ---------- DISCLAIMER (bottom of every page) ----------
+  const DISCLAIMER = "SmartBuddies is a family project, made just for fun. " +
+    "It is not official educational software and hasn't been checked by teachers or experts, " +
+    "so some questions or answers might have mistakes. Always check with your teacher if you're not sure!";
+  document.addEventListener("DOMContentLoaded", () => {
+    const footer = document.createElement("footer");
+    footer.className = "site-footer";
+    footer.textContent = "💛 " + DISCLAIMER;
+    document.body.appendChild(footer);
+  });
+
   return {
+    DISCLAIMER,
     POINTS_LOST, DAILY_GOAL, YEARS, SUBJECTS, LEVELS, QUESTIONS_PER_ROUND,
     get, set, today, unlock, requireUnlock,
     addPoints, log, sum, todayPoints, totalPoints,

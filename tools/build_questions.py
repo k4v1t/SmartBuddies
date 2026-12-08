@@ -97,9 +97,10 @@ def main():
     with open(JS_FILE, "w", encoding="utf-8") as f:
         f.write("// MADE AUTOMATICALLY by tools/build_questions.py from questions/questions.csv\n")
         f.write("// Don't edit this file: change the CSV and run the script again.\n\n")
-        f.write("const QUESTIONS = ")
-        json.dump(questions, f, ensure_ascii=False, indent=1)
-        f.write(";\n")
+        # one question per line keeps the file small but still readable
+        f.write("const QUESTIONS = [\n")
+        f.write(",\n".join(json.dumps(q, ensure_ascii=False, separators=(",", ":")) for q in questions))
+        f.write("\n];\n")
 
     # Give questions.js a new version tag in quiz.html, so browsers fetch the new questions
     version = hashlib.md5(JS_FILE.read_bytes()).hexdigest()[:8]

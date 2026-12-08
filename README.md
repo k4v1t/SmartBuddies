@@ -1,5 +1,7 @@
 # SmartBuddies 🤖⭐
 
+> **Just for fun:** SmartBuddies is a family project built for fun. It is not official educational software, it hasn't been checked by teachers or experts, and some questions or answers may contain mistakes.
+
 A learning website where you answer Maths and Science questions, earn points, and get hints from your own robot buddy (**Mark Robot** unless you build your own).
 
 ## How it works

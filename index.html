@@ -6,7 +6,7 @@
   <title>SmartBuddies</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
   <main>
@@ -20,9 +20,10 @@
       <p><input id="password" class="text-input" type="password" autocomplete="off" placeholder="Type it here" aria-label="Password"></p>
       <button class="btn go" type="submit">Let me in!</button>
     </form>
+    <p class="fun-note">🎈 <strong>Just for fun!</strong> SmartBuddies is a family project, not official school or educational software. Answers might sometimes be wrong, so check with your teacher if you're unsure.</p>
   </main>
 
-  <script src="js/common.js?v=5"></script>
+  <script src="js/common.js?v=6"></script>
   <script>
     const mark = document.getElementById("mark");
     SB.mountMark(mark, `Hi! I'm ${SB.robotName()}, your robot buddy. What's the secret password?`, "large");
